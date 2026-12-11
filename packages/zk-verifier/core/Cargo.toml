@@ -1,0 +1,15 @@
+[package]
+name = "noxium-pq-core"
+version = "0.1.0"
+edition = "2021"
+description = "Post-quantum signature check shared by the Noxium Vault zkVM guest program and tests"
+license = "MIT"
+
+[dependencies]
+fips204 = { version = "0.4", default-features = false, features = ["ml-dsa-65"] }
+fips205 = { version = "0.4", default-features = false, features = ["slh_dsa_sha2_128s"] }
+tiny-keccak = { version = "2", features = ["keccak"] }
+
+[dev-dependencies]
+serde_json = "1"
+hex = "0.4"

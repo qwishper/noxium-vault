@@ -1,0 +1,25 @@
+{
+  "name": "@noxium/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node --watch dist/index.js",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "devnet": "node scripts/devnet.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@noxium/mcp": "workspace:^",
+    "@noxium/vault": "workspace:^",
+    "hono": "^5.0.1",
+    "viem": "^2.58.11",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
+  }
+}

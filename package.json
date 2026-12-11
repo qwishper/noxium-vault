@@ -1,0 +1,16 @@
+{
+  "name": "noxium",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "contracts:test": "pnpm --filter @noxium/contracts test"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "MIT"
+}

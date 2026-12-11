@@ -1,0 +1,63 @@
+{
+  "name": "@noxium/vault",
+  "version": "0.1.0",
+  "description": "Air-gapped post-quantum signer for Noxium Vault (SLH-DSA-128s on-chain, ML-DSA-65, ML-KEM-768)",
+  "keywords": [
+    "post-quantum",
+    "ml-dsa",
+    "slh-dsa",
+    "ml-kem",
+    "air-gapped",
+    "wallet"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "noxium-vault": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "^0.8.0",
+    "@scure/bip39": "^2.5.0",
+    "viem": "^2.58.11"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "author": "Noxium Vault contributors",
+  "homepage": "https://noxiumvault.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qwishper/noxium-vault.git",
+    "directory": "packages/offline-vault"
+  },
+  "bugs": {
+    "url": "https://github.com/qwishper/noxium-vault/issues"
+  }
+}

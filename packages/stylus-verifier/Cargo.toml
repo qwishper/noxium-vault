@@ -1,0 +1,20 @@
+[package]
+name = "noxium-stylus-verifier"
+version = "0.1.0"
+edition = "2021"
+description = "IPQVerifier as an Arbitrum Stylus (WASM) contract: checks ML-DSA-65 / SLH-DSA-128s signatures on-chain, no prover"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+noxium-pq-core = { path = "../zk-verifier/core" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false

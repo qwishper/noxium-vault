@@ -1,0 +1,18 @@
+[profile.default]
+fs_permissions = [{ access = "read", path = "./test/vectors" }, { access = "read", path = "../zk-verifier/core/tests" }]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/"
+]
+
+[rpc_endpoints]
+robinhood_testnet = "https://rpc.testnet.chain.robinhood.com"
+robinhood_mainnet = "${ROBINHOOD_MAINNET_RPC}"

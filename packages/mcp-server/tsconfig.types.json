@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "declaration": true, "emitDeclarationOnly": true },
+  "include": ["src/tools/x402.ts", "src/tools/qaoa.ts", "src/tools/exposure.ts"]
+}

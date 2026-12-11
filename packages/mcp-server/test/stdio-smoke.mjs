@@ -1,0 +1,10 @@
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+const t = new StdioClientTransport({ command: process.execPath, args: ['dist/index.js'], env: { ...process.env, NOXIUM_QRNG_URL: '' }, stderr: 'pipe' });
+const c = new Client({ name: 'smoke', version: '0' });
+await c.connect(t);
+const { tools } = await c.listTools();
+console.log('tools:', tools.map((x) => x.name).join(', '));
+const r = await c.callTool({ name: 'pq_guardian_evacuate', arguments: { action: 'assess', observations: { oracleDeviationPct: 41 } } });
+console.log('assess:', r.content[0].text.replace(/\s+/g, ' '));
+await c.close();

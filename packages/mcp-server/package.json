@@ -1,0 +1,65 @@
+{
+  "name": "@noxium/mcp",
+  "version": "0.1.0",
+  "description": "Noxium Vault MCP server: post-quantum tools for Claude Code, Cursor and other MCP clients",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "post-quantum",
+    "x402",
+    "agent",
+    "guardian"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "noxium-mcp": "./dist/index.js",
+    "noxium-guardian": "./dist/guardian-cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.types.json",
+    "test": "vitest run",
+    "start": "node dist/index.js",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noxium/vault": "workspace:^",
+    "viem": "^2.58.11",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./qaoa": "./dist/tools/qaoa.js",
+    "./x402": "./dist/tools/x402.js",
+    "./exposure": "./dist/tools/exposure.js",
+    "./watcher": "./dist/watcher.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "author": "Noxium Vault contributors",
+  "homepage": "https://noxiumvault.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qwishper/noxium-vault.git",
+    "directory": "packages/mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/qwishper/noxium-vault/issues"
+  }
+}

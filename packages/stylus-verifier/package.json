@@ -1,0 +1,16 @@
+{
+  "name": "@noxium/stylus-verifier",
+  "version": "0.1.0",
+  "private": true,
+  "description": "On-chain ML-DSA-65 / SLH-DSA-128s verifier as an Arbitrum Stylus program",
+  "type": "module",
+  "scripts": {
+    "build": "cargo build --release --target wasm32-unknown-unknown",
+    "test": "cargo build --release --target wasm32-unknown-unknown && node test/harness.mjs",
+    "initcode": "node scripts/stylus.mjs initcode",
+    "probe": "node scripts/stylus.mjs probe"
+  },
+  "dependencies": {
+    "viem": "^2.58.11"
+  }
+}

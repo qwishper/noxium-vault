@@ -1,0 +1,3 @@
+[target.wasm32-unknown-unknown]
+# Stylus prices every memory page a call touches; ML-DSA-65 verify fits in a 128 KiB stack.
+rustflags = ["-C", "link-arg=-zstack-size=131072", "-C", "target-feature=-reference-types,-multivalue"]
